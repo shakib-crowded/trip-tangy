@@ -243,16 +243,31 @@ export default function HotelForm({
           return roomPayload;
         }),
       };
-      const res = await fetch(
+      const endpoint =
         mode === "create"
           ? "/api/admin/hotels"
-          : `/api/admin/hotels/${hotelId}`,
-        {
-          method: mode === "create" ? "POST" : "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        },
-      );
+          : `/api/admin/hotels/${hotelId}`;
+      const requestOptions: RequestInit = {
+        method: mode === "create" ? "POST" : "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      };
+      let res = await fetch(endpoint, requestOptions);
+
+      if (res.status === 401) {
+        const sessionRes = await fetch("/api/auth/me");
+        const sessionData = await sessionRes.json();
+
+        if (!sessionRes.ok || !sessionData.user?.isAdmin) {
+          setError(
+            "Your admin session has expired. Sign in again; your hotel details are still on this page.",
+          );
+          return;
+        }
+
+        res = await fetch(endpoint, requestOptions);
+      }
+
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || "Something went wrong.");

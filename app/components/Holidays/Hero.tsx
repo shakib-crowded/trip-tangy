@@ -38,7 +38,7 @@ export default function HolidaysHero() {
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-secondary/20 blur-3xl" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[620px] max-w-7xl items-center px-5 py-20 sm:min-h-[660px] sm:px-8 lg:px-10 lg:py-24">
+      <div className="relative z-10 mx-auto flex min-h-155 max-w-7xl items-center px-5 py-20 sm:min-h-165 sm:px-8 lg:px-10 lg:py-24">
         <div className="w-full">
           <div className="flex justify-center">
             <TravelModeSwitch activeMode="holidays" />
