@@ -2,8 +2,8 @@ export const siteConfig = {
   siteLink: "https://triptangy.com",
   companyName: "Trip Tangy",
   email: "triptangy@gmail.com",
-  phone: "+91 9876543210",
-  whatsapp: "919876543210",
+  phone: "+91 8287757460",
+  whatsapp: "918287757460",
 
   address: 
     "221, Horizon Business Center Travel Plaza Road Connaught Place Extension New Delhi, Delhi 110000 India",
