@@ -1,23 +1,32 @@
+
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.NODE_ENV === "development" ? process.env.LOCAL_MONGODB_URI : process.env.PROD_MONGODB_URI as string;
+const MONGODB_URI =
+  process.env.NODE_ENV === "development"
+    ? process.env.LOCAL_MONGODB_URI
+    : process.env.PROD_MONGODB_URI;
 
 if (!MONGODB_URI) {
-  throw new Error("Please define MONGODB_URI in .env.local");
+  throw new Error(
+    "Please define LOCAL_MONGODB_URI or PROD_MONGODB_URI in your environment variables."
+  );
 }
 
 // Reuse connection across hot reloads / serverless invocations
 let cached = (global as any).mongoose;
 
 if (!cached) {
-  cached = (global as any).mongoose = { conn: null, promise: null };
+  cached = (global as any).mongoose = {
+    conn: null,
+    promise: null,
+  };
 }
 
 export async function connectDB() {
   if (cached.conn) return cached.conn;
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, {
+    cached.promise = mongoose.connect(MONGODB_URI!, {
       bufferCommands: false,
     });
   }
