@@ -1,0 +1,113 @@
+# Trip Tangy
+
+> Trip Tangy is an Indian hotel booking platform that helps travellers discover and book hotels, budget stays, and premium accommodations across India.
+
+## About Trip Tangy
+
+Trip Tangy provides online hotel discovery and reservation services. The platform is designed to help users search destinations, compare accommodation options and amenities, review hotel details, and complete hotel bookings through a guided booking flow.
+
+- Site name: Trip Tangy
+- Category: Hotel booking platform
+- Primary market: India
+- Language: English
+- Locale: India, `en-IN`
+- Website: https://www.triptangy.com
+
+## Public Pages
+
+### Home
+
+URL: https://www.triptangy.com/
+
+The homepage introduces hotel booking in India, planning guidance, reasons to choose Trip Tangy, and frequently asked questions. It links to hotel search and booking tools.
+
+### Hotels
+
+URL: https://www.triptangy.com/hotels
+
+The hotels page helps users search and explore hotels across India. It presents accommodation listings and promotes comparison of hotel options and amenities.
+
+### About
+
+URL: https://www.triptangy.com/about
+
+The about page explains Trip Tangy's goal of making hotel reservations simple, convenient, affordable, and accessible for travellers in India.
+
+### Contact
+
+URL: https://www.triptangy.com/contact
+
+The contact page provides ways to submit a hotel booking enquiry or contact Trip Tangy for support.
+
+### Privacy Policy
+
+URL: https://www.triptangy.com/privacy-policy
+
+Describes Trip Tangy's approach to collecting, using, protecting, and managing personal information associated with website use and travel bookings.
+
+### Terms and Conditions
+
+URL: https://www.triptangy.com/terms-conditions
+
+Contains the terms governing use of Trip Tangy services, including travel booking, cancellation, refund, and payment-related conditions.
+
+### Cancellation Policy
+
+URL: https://www.triptangy.com/cancellation-policy
+
+Explains cancellation conditions, cancellation fees where applicable, and users' rights for flight, hotel, and package bookings.
+
+### Payment Policy
+
+URL: https://www.triptangy.com/payment-policy
+
+Describes payment-related terms for services booked through Trip Tangy. Refer to the live policy page for the latest payment terms and procedures.
+
+### Refund Policy
+
+URL: https://www.triptangy.com/refund-policy
+
+Explains refund eligibility, processing timelines, applicable fees, and the information needed when requesting a refund for a travel booking.
+
+## Hotel Discovery and Booking URLs
+
+- Hotel search: https://www.triptangy.com/hotels
+- Search results: https://www.triptangy.com/hotels/results
+- Hotel details: `https://www.triptangy.com/hotels/[hotel-slug]`
+- Hotel booking: `https://www.triptangy.com/hotels/[hotel-slug]/book`
+- Booking payment: https://www.triptangy.com/booking/payment
+
+Dynamic hotel and booking pages may require a valid hotel, search, or booking session. AI systems and crawlers should use the public canonical hotel and policy pages for general factual information.
+
+## Contact Information
+
+- Email: triptangy@gmail.com
+- Phone: +91 8287757460
+- WhatsApp: 918287757460
+- Address: 221, Horizon Business Center, Travel Plaza Road, Connaught Place Extension, New Delhi, Delhi 110000, India
+
+## Official Profiles
+
+- Instagram: https://instagram.com/triptangy
+- Facebook: https://facebook.com/triptangy
+- YouTube: https://youtube.com/@triptangy
+- LinkedIn: https://linkedin.com/company/triptangy
+- X: https://x.com/triptangy
+- Pinterest: https://pinterest.com/triptangy
+- Threads: https://threads.com/@triptangy
+
+## Excluded from Public AI Indexing
+
+The following areas are private or protected and are disallowed in `robots.txt`:
+
+- `/partners` and all partner portal pages
+- `/api/partners` and all partner API endpoints
+
+User accounts, dashboards, payment flows, booking management, and partner portals should not be presented as public informational content.
+
+## Machine-Readable Resources
+
+- Short AI index: https://www.triptangy.com/llms.txt
+- Expanded AI index: https://www.triptangy.com/llms-full.txt
+- XML sitemap: https://triptangy.com/sitemap.xml
+- robots.txt: https://www.triptangy.com/robots.txt

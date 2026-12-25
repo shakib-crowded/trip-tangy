@@ -1,0 +1,33 @@
+# Trip Tangy
+
+> Trip Tangy is an Indian hotel booking platform for discovering and reserving hotels, budget stays, premium accommodations, and other stays across India.
+
+## Public Website
+
+- [Home](https://www.triptangy.com/): Book hotels online across India and explore budget, premium, and affordable stays.
+- [Hotels](https://www.triptangy.com/hotels): Search and compare hotels, accommodations, amenities, and availability.
+- [About Trip Tangy](https://www.triptangy.com/about): Learn about the Trip Tangy hotel booking platform and its mission.
+- [Contact](https://www.triptangy.com/contact): Contact Trip Tangy for hotel booking enquiries and support.
+- [Privacy Policy](https://www.triptangy.com/privacy-policy): Information about personal data handling and website privacy practices.
+- [Terms and Conditions](https://www.triptangy.com/terms-conditions): Booking terms, travel terms, and conditions for using Trip Tangy services.
+- [Cancellation Policy](https://www.triptangy.com/cancellation-policy): Cancellation terms and fees for travel bookings.
+- [Payment Policy](https://www.triptangy.com/payment-policy): Information about payments made through Trip Tangy.
+- [Refund Policy](https://www.triptangy.com/refund-policy): Refund eligibility, processing timelines, fees, and booking requirements.
+
+## Search and Booking
+
+- Public hotel search: [https://www.triptangy.com/hotels](https://www.triptangy.com/hotels)
+- Hotel detail pages use `/hotels/[hotel-slug]`.
+- Hotel search results use `/hotels/results`.
+- Hotel booking pages use `/hotels/[hotel-slug]/book`.
+
+## Contact
+
+- Email: [triptangy@gmail.com](mailto:triptangy@gmail.com)
+- Phone: [+91 8287757460](tel:+918287757460)
+- Address: 221, Horizon Business Center, Travel Plaza Road, Connaught Place Extension, New Delhi, Delhi 110000, India
+
+## Optional
+
+- [Full website information](https://www.triptangy.com/llms-full.txt): Expanded index and factual overview for Trip Tangy.
+- [XML sitemap](https://triptangy.com/sitemap.xml): Machine-readable public URL index.

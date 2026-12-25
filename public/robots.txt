@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /partners
+Disallow: /api/partners
+
+Sitemap: https://www.triptangy.com/sitemap.xml
