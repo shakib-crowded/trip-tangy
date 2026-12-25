@@ -8,13 +8,15 @@
 
 /* Custom Theme Colors */
 @theme {
-  --color-primary: #0A2A6B;
-  --color-secondary: #FF8A00;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #FF8A00;
+  --color-secondary: #0A2A6B;
   --color-accent: #FF2D55;
   --color-ocean: #00B7E8; 
-  --color-ocean-light: #4FD1E8; 
   --color-island: #0F766E; 
   --color-sun: #FFC83D;
+  --color-light: #F8F7F3
 }
 
 body {

@@ -2,233 +2,271 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  socialLinks,
-  ourServices,
-  contactInfo,
-} from "../../../public/data/footer";
+import { socialLinks, contactInfo } from "@/public/data/footer";
+import { Headset, ShieldCheck, Hotel, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="bg-primary text-gray-300">
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-12">
-        {/* Footer Top - Logo & Description */}
+  const hotelLinks = [
+    { label: "Explore Hotels", href: "/hotels" },
+    { label: "Become Partner", href: "/partner" },
+  ];
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-8 sm:mb-12 pb-8 border-b border-gray-800">
-          {/* Logo & Social Section */}
-          <div className="sm:col-span-2 lg:col-span-4 text-center sm:text-left">
+  const companyLinks = [
+    { label: "About Trip Tangy", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
+    // { label: "Join Our Team", href: "/careers" },
+  ];
+
+  const policyLinks = [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms-conditions" },
+    { label: "Cancellation Policy", href: "/cancellation-policy" },
+    { label: "Payment Policy", href: "/payment-policy" },
+    { label: "Refund Policy", href: "/refund-policy" },
+  ];
+
+  const highlights = [
+    {
+      icon: Hotel,
+      title: "Hotels for every budget",
+      description: "Find the right stay for every journey.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Secure hotel bookings",
+      description: "A simple and reliable booking experience.",
+    },
+    {
+      icon: Headset,
+      title: "We're here to help",
+      description: "Get in touch whenever you need assistance.",
+    },
+  ];
+
+  return (
+    <footer className="relative overflow-hidden bg-secondary text-gray-400">
+      {/* Ambient glow layers */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl"
+      />
+
+      {/* Top accent line */}
+      <div
+        aria-hidden="true"
+        className="h-px w-full bg-linear-to-r from-transparent via-primary/40 to-transparent"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Service Highlights */}
+        <div className="grid grid-cols-1 gap-4 border-b border-white/5 py-10 sm:grid-cols-3 sm:gap-6">
+          {highlights.map(({ icon: Icon, title, description }) => (
+            <div
+              key={title}
+              className="group flex items-center gap-4 rounded-2xl border border-white/5 bg-white/2 p-4 transition-all duration-300 hover:border-primary/20 hover:bg-white/4"
+            >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-primary to-[#FFB347] text-white shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+                <Icon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white">{title}</p>
+                <p className="mt-1 text-xs leading-5 text-gray-400">
+                  {description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer Content */}
+        <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 sm:gap-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
+          {/* Brand */}
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link
               href="/"
-              className="inline-block mb-4 hover:opacity-80 transition-opacity"
+              className="inline-flex items-center transition-opacity hover:opacity-80"
             >
               <Image
-                src="/transparent-logo.png"
+                src="/logo.png"
                 alt="Trip Tangy"
                 width={666}
                 height={375}
-                style={{ width: "120px", height: "auto" }}
                 priority
-                className="mx-auto sm:mx-0"
+                className="h-auto w-36.25 object-contain"
               />
             </Link>
-            <p className="text-sm text-gray-400 leading-relaxed mb-6 max-w-md mx-auto sm:mx-0">
-              Trip Tangy is a leading travel agency offering flight bookings,
-              hotel reservations, and holiday booking services worldwide.
+
+            <p className="mt-6 max-w-sm text-sm leading-7 text-gray-400">
+              Trip Tangy is a dedicated hotel booking platform helping
+              travellers discover affordable stays and book their perfect
+              accommodation with ease. From budget hotels to premium stays, find
+              the right place for every journey.
             </p>
-            <div className="flex items-center justify-center sm:justify-start space-x-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className={`transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 ${social.color}`}
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
+
+            <div className="mt-7">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-gray-500">
+                Follow us
+              </p>
+
+              <div className="flex items-center gap-3">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/3 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/10 ${social.color}`}
+                  >
+                    <social.icon className="h-4.5 w-4.5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Contact Info */}
-          <div className="sm:col-span-1 lg:col-span-3">
-            <h3 className="text-white font-semibold text-lg mb-4 relative text-center sm:text-left">
-              Contact Us
-              <span className="absolute bottom-0 left-1/2 sm:left-0 w-8 h-0.5 bg-primary mt-1 transform -translate-x-1/2 sm:translate-x-0"></span>
-            </h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 group justify-center sm:justify-start">
-                <svg
-                  className="w-5 h-5 text-primary mt-0.5 shrink-0 group-hover:scale-110 transition-transform"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg>
-                <span className="text-sm text-gray-400 hover:text-white transition-colors break-all sm:break-normal">
-                  {contactInfo.phone}
-                </span>
-              </li>
-              <li className="flex items-start gap-3 group justify-center sm:justify-start">
-                <svg
-                  className="w-5 h-5 text-primary mt-0.5 shrink-0 group-hover:scale-110 transition-transform"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-                <span className="text-sm text-gray-400 hover:text-white transition-colors break-all sm:break-normal">
-                  {contactInfo.email}
-                </span>
-              </li>
-              <li className="flex items-start gap-3 group justify-center sm:justify-start">
-                <svg
-                  className="w-5 h-5 text-primary mt-0.5 shrink-0 group-hover:scale-110 transition-transform"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                <span className="text-sm text-gray-400 hover:text-white transition-colors text-center sm:text-left">
-                  {contactInfo.address}
-                </span>
-              </li>
-            </ul>
-          </div>
+          {/* Hotels */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-5 text-sm font-semibold text-white">Discover</h3>
 
-          {/* Services */}
-          <div className="sm:col-span-1 lg:col-span-3">
-            <h3 className="text-white font-semibold text-lg mb-4 relative text-center sm:text-left">
-              Our Services
-              <span className="absolute bottom-0 left-1/2 sm:left-0 w-8 h-0.5 bg-primary mt-1 transform -translate-x-1/2 sm:translate-x-0"></span>
-            </h3>
-            <ul className="space-y-3 text-center sm:text-left">
-              {ourServices.map((service) => (
-                <li key={service.label}>
+            <ul className="space-y-3.5">
+              {hotelLinks.map((link) => (
+                <li key={link.label}>
                   <Link
-                    href={service.href}
-                    className="text-sm text-gray-400 hover:text-white transition-colors hover:translate-x-1 inline-block"
+                    href={link.href}
+                    target={link.href === "https://partner.triptangy.com" ? "_blank": "_self"}
+                    className="group inline-flex items-center gap-1.5 text-sm text-gray-400 transition-colors hover:text-primary"
                   >
-                    {service.label}
+                    <span className="relative">
+                      {link.label}
+                      <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Quick Links */}
-          <div className="sm:col-span-2 lg:col-span-2">
-            <h3 className="text-white font-semibold text-lg mb-4 relative text-center sm:text-left">
-              Quick Links
-              <span className="absolute bottom-0 left-1/2 sm:left-0 w-8 h-0.5 bg-primary mt-1 transform -translate-x-1/2 sm:translate-x-0"></span>
-            </h3>
-            <ul className="space-y-3 text-center sm:text-left">
-              <li>
-                <Link
-                  href="/about"
-                  className="text-sm text-gray-400 hover:text-white transition-colors hover:translate-x-1 inline-block"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-sm text-gray-400 hover:text-white transition-colors hover:translate-x-1 inline-block"
-                >
-                  Contact
-                </Link>
-              </li>
+          {/* Company */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-5 text-sm font-semibold text-white">Company</h3>
+
+            <ul className="space-y-3.5">
+              {companyLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    target={link.href === "https://triptangy.com/careers" ? "_blank": "_self"}
+                    className="group inline-flex items-center gap-1.5 text-sm text-gray-400 transition-colors hover:text-primary"
+                  >
+                    <span className="relative">
+                      {link.label}
+                      <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                  </Link>
+                </li>
+              ))}
             </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="sm:col-span-2 lg:col-span-4">
+            <h3 className="mb-5 text-sm font-semibold text-white">
+              Get in touch
+            </h3>
+
+            <p className="mb-5 max-w-sm text-sm leading-6 text-gray-400">
+              Have a question about your hotel booking? Our team is here to
+              help.
+            </p>
+
+            <div className="space-y-4">
+              <a
+                href={`tel:${contactInfo.phone}`}
+                className="group flex items-start gap-3 text-sm text-gray-300 transition-colors hover:text-primary"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/4 text-primary transition-colors group-hover:bg-primary/10">
+                  <Headset className="h-4 w-4" />
+                </span>
+                <span className="pt-1.5">{contactInfo.phone}</span>
+              </a>
+
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="group flex items-start gap-3 text-sm text-gray-300 transition-colors hover:text-primary"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/4 text-primary transition-colors group-hover:bg-primary/10">
+                  ✉
+                </span>
+                <span className="break-all pt-1.5">{contactInfo.email}</span>
+              </a>
+
+              <div className="flex items-start gap-3 text-sm leading-6 text-gray-400">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/4 text-primary">
+                  ⌖
+                </span>
+                <span className="pt-1.5">{contactInfo.address}</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Footer Bottom - Policy Links */}
-        <div className="flex flex-col space-y-4">
-          <div className="flex flex-wrap justify-center sm:justify-between items-center gap-4">
-            <p className="text-sm text-gray-400 text-center sm:text-left">
-              &copy; {currentYear}{" "}
-              <span className="text-white font-medium">Trip Tangy</span>. All
-              rights reserved.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-              <Link
-                href="/privacy-policy"
-                className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <span className="text-gray-600 hidden sm:inline">|</span>
-              <Link
-                href="/terms-conditions"
-                className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Terms and Conditions
-              </Link>
-              <span className="text-gray-600 hidden sm:inline">|</span>
-              <Link
-                href="/cancellation-policy"
-                className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Cancellation
-              </Link>
-              <span className="text-gray-600 hidden sm:inline">|</span>
-              <Link
-                href="/payment-policy"
-                className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Payment
-              </Link>
-              <span className="text-gray-600 hidden sm:inline">|</span>
-              <Link
-                href="/refund-policy"
-                className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Refund
-              </Link>
-              <span className="text-gray-600 hidden sm:inline">|</span>
-              <Link
-                href="/sitemap.xml"
-                className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Sitemap
-              </Link>
+        {/* Policy Links */}
+        <div className="border-t border-white/5 py-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-500">
+                Legal & Policies
+              </p>
+
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+                {policyLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="text-xs text-gray-400 transition-colors hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+
+                <Link
+                  href="/sitemap.xml"
+                  className="text-xs text-gray-400 transition-colors hover:text-primary"
+                >
+                  Sitemap
+                </Link>
+              </div>
             </div>
+
+            <Link
+              href="/hotels"
+              className="group inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-[#ff9a1f] hover:shadow-primary/40"
+            >
+              Explore Hotels
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="flex flex-col gap-3 border-t border-white/5 py-6 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {currentYear} Trip Tangy. All rights reserved.</p>
+
+          <p>Your next stay starts with Trip Tangy.</p>
         </div>
       </div>
     </footer>
   );
 }
-
 /*
 
 Developed and Maintained By: 

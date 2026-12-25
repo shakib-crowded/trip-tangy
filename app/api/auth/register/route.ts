@@ -18,29 +18,39 @@ export async function POST(req: NextRequest) {
 
     await connectDB();
 
-    const normalizedEmail = email.toLowerCase();
+    const normalizedEmail = email.toLowerCase().trim();
     const existingUser = await User.findOne({ email: normalizedEmail });
 
-    if (existingUser?.isVerified) {
+    if (existingUser?.emailVerified) {
       return NextResponse.json({ message: "Email already registered" }, { status: 409 });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Reuse the pending unverified doc if they retry registering with the same email
-    const user = existingUser
-      ? await User.findOneAndUpdate(
-          { email: normalizedEmail },
-          { name, phone, password: hashedPassword },
-          { new: true }
-        )
-      : await User.create({
+    if (existingUser) {
+      await User.findOneAndUpdate(
+        { email: normalizedEmail },
+        {
           name,
-          email: normalizedEmail,
           phone,
           password: hashedPassword,
-          isVerified: false,
-        });
+          emailVerified: false,
+          phoneVerified: false,
+          status: "pending",
+        },
+      );
+    } else {
+      await User.create({
+        name,
+        email: normalizedEmail,
+        phone,
+        password: hashedPassword,
+        emailVerified: false,
+        phoneVerified: false,
+        status: "pending",
+      });
+    }
 
     const otp = generateOtp();
     const codeHash = await hashOtp(otp);

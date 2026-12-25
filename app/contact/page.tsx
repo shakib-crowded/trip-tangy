@@ -1,63 +1,88 @@
-// app/contact/page.tsx
+
 import type { Metadata } from "next";
-import ContactPageClient from "./ContactPageClient";
-import { siteConfig } from "../../lib/site";
+import About from "@/app/components/About/About";
+
+const siteUrl = "https://www.triptangy.com";
+
+const aboutImage =
+  "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1789371344/about_us_page.jpg";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "About Us | Trip Tangy - Hotel Booking Platform in India",
+
   description:
-    "Get in touch with Trip Tangy for hotel bookings, holiday planning, or general questions. We reply within 4 hours.",
-  alternates: { canonical: "/contact" },
+    "Get to know Trip Tangy, an Indian hotel booking platform making it easier to discover and book affordable hotels, budget stays, and premium accommodations across India.",
+
+  alternates: {
+    canonical: "/about",
+  },
+
   openGraph: {
-    title: "Contact Trip Tangy",
+    title: "About Trip Tangy | Hotel Booking Platform in India",
+
     description:
-      "Get in touch with Trip Tangy for hotel bookings, holiday planning, or general questions.",
-    url: "/contact",
+      "Discover Trip Tangy's approach to making hotel bookings simple, convenient, and affordable. Explore our platform and find the right accommodation for your stay.",
+
+    url: `${siteUrl}/about`,
     siteName: "Trip Tangy",
     type: "website",
     locale: "en_IN",
+
+    images: [
+      {
+        url: aboutImage,
+        width: 1200,
+        height: 630,
+        alt: "About Trip Tangy - Online Hotel Booking Platform",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "About Trip Tangy | Hotel Booking Platform",
+    description:
+      "Learn about Trip Tangy and our mission to make discovering and booking hotels across India simple and convenient.",
+    images: [aboutImage],
+    creator: "@triptangy",
+    site: "@triptangy",
   },
 };
 
-export default function ContactPageRoute() {
-  const contactSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: "Contact Trip Tangy",
-    url: "https://www.triptangy.com/contact",
-    mainEntity: {
-      "@type": "TravelAgency",
-      name: "Trip Tangy",
-      email: siteConfig.email,
-      telephone: siteConfig.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: siteConfig.address,
-        addressCountry: "IN",
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "08:00",
-          closes: "20:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: "Saturday",
-          opens: "10:00",
-          closes: "18:00",
-        },
-      ],
-    },
-  };
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${siteUrl}/about#webpage`,
+  name: "About Trip Tangy",
+  description:
+    "Learn about Trip Tangy, an Indian hotel booking platform helping customers discover and book accommodations across India.",
+  url: `${siteUrl}/about`,
 
+  isPartOf: {
+    "@id": `${siteUrl}/#website`,
+  },
+
+  mainEntity: {
+    "@id": `${siteUrl}/#organization`,
+  },
+
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: aboutImage,
+  },
+};
+
+export default function AboutPage() {
   return (
     <>
-      <ContactPageClient />
+      <About />
+
+      {/* About Page Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutSchema).replace(/</g, "\\u003c"),
+        }}
       />
     </>
   );

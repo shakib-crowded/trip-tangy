@@ -18,19 +18,10 @@ export default function HotelsWithTT() {
         {/* Right Side - Heading and Paragraph */}
         <div className="w-full md:w-1/2">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            Hotels with <span className="text-secondary">Trip Tangy</span>
+            Hotels with <span className="text-primary">TripTangy.com</span>
           </h2>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-            Find and book the perfect hotel with Trip Tangy — from
-            budget-friendly stays to 5-star luxury resorts, we have options for
-            every traveler and every budget. Whether you&apos;re planning a romantic
-            getaway, a family vacation, a corporate stay, or a solo adventure,
-            our curated collection of hotels across India and worldwide ensures
-            you always wake up somewhere worth it. We partner with thousands of
-            verified hotels, resorts, and homestays to bring you the best room
-            rates, exclusive deals, and flexible cancellation options. No hidden
-            charges, no last-minute surprises — just seamless hotel bookings
-            backed by real travel experts who are always just a call away.
+            Find your perfect stay with <b>Trip Tangy</b>, whether you&apos;re looking for a comfortable budget hotel, a cosy getaway, or a luxurious resort. We make hotel booking simple, helping you find the right place to stay without stretching your budget. From family vacations and romantic escapes to business trips and weekend breaks, explore hotel options that suit your plans and preferences. Enjoy comfortable stays, great prices, easy booking, and flexible cancellation options at selected hotels. With transparent pricing and support whenever you need it, booking your next stay feels easier from start to finish. Because at Trip Tangy, we believe every great trip begins with the right stay.
           </p>
         </div>
       </div>

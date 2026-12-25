@@ -10,7 +10,13 @@ export async function GET(req: NextRequest) {
   if (accessToken) {
     try {
       const payload = await verifyAccessToken(accessToken);
-      return NextResponse.json({ user: payload });
+      return NextResponse.json({
+        user: {
+          userId: payload.userId,
+          email: payload.email,
+          name: payload.name,
+        },
+      });
     } catch {
       // fall through to refresh
     }
@@ -24,10 +30,15 @@ export async function GET(req: NextRequest) {
         userId: payload.userId,
         email: payload.email,
         name: payload.name,
-        isAdmin: payload.isAdmin,
       });
 
-      const res = NextResponse.json({ user: payload });
+      const res = NextResponse.json({
+        user: {
+          userId: payload.userId,
+          email: payload.email,
+          name: payload.name,
+        },
+      });
       res.cookies.set("accessToken", newAccessToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",

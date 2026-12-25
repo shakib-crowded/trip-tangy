@@ -1,43 +1,78 @@
-// app/layout.tsx
+
 import type { Metadata } from "next";
-import { Rubik } from "next/font/google";
+import { Outfit } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "./components/Common/Header";
 import Footer from "./components/Common/Footer";
 import { AuthProvider } from "@/context/AuthContext";
 
-const rubik = Rubik({
+const outfit = Outfit({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+const siteUrl = "https://www.triptangy.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.triptangy.com"),
+  metadataBase: new URL(siteUrl),
+
   title: {
-    default: "Trip Tangy | Flights, Hotels & Holiday Packages in India",
+    default:
+      "Trip Tangy | Book Hotels Online at Best Prices in India",
     template: "%s | Trip Tangy",
   },
+
   description:
-    "Trip Tangy helps you book flights, hotels, and holiday packages across India, with an AI trip planner to build your itinerary in minutes.",
+    "Discover and book hotels online with Trip Tangy. Explore budget hotels, luxury stays, and affordable accommodations across India with transparent pricing and easy hotel reservations.",
+
+  applicationName: "Trip Tangy",
+
+  authors: [{ name: "Trip Tangy" }],
+  creator: "Trip Tangy",
+  publisher: "Trip Tangy",
+
+  category: "Hotel Booking",
+
+  classification: "Hotel Booking Platform",
+
+  referrer: "origin-when-cross-origin",
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
+    title: "Trip Tangy | Book Hotels Online at Best Prices",
+    description:
+      "Find your perfect stay with Trip Tangy. Explore budget-friendly hotels, premium accommodations, and convenient hotel bookings across India.",
+    url: siteUrl,
     siteName: "Trip Tangy",
     type: "website",
     locale: "en_IN",
     images: [
       {
-        url: "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1790052130/og_image.png",
+        url: "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1797918620/trip_tangy_og_logo.png",
         width: 1200,
         height: 630,
-        alt: "Trip Tangy",
+        alt: "Trip Tangy - Online Hotel Booking Platform",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
+    title: "Trip Tangy | Book Hotels Online",
+    description:
+      "Discover affordable hotels and premium stays across India with Trip Tangy. Book your next hotel stay with ease.",
     creator: "@triptangy",
     site: "@triptangy",
+    images: [
+      "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1797918620/trip_tangy_og_logo.png",
+    ],
   },
+
   robots: {
     index: true,
     follow: true,
@@ -49,20 +84,21 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  category: "travel",
-  classification: "Travel Agency",
-  referrer: "origin-when-cross-origin",
-  authors: [{ name: "Trip Tangy" }],
-  publisher: "Trip Tangy",
-  // verification: { google: "your-search-console-verification-code" },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: "Trip Tangy",
-  url: "https://www.triptangy.com",
-  logo: "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1789988475/logo.png",
+  alternateName: "TripTangy",
+  url: siteUrl,
+  description:
+    "Trip Tangy is an online hotel booking platform helping customers discover and book affordable hotels and premium accommodations across India.",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1797918904/trip_tangy_org_schema.png",
+  },
   sameAs: [
     "https://facebook.com/triptangy",
     "https://instagram.com/triptangy",
@@ -78,8 +114,16 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   name: "Trip Tangy",
-  url: "https://www.triptangy.com",
+  alternateName: "TripTangy",
+  url: siteUrl,
+  description:
+    "Book hotels online with Trip Tangy. Discover budget-friendly hotels and premium accommodations across India.",
+  publisher: {
+    "@id": `${siteUrl}/#organization`,
+  },
+  inLanguage: "en-IN",
 };
 
 export default function RootLayout({
@@ -89,28 +133,35 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-IN" className="h-full antialiased">
-      <body className={`${rubik.className} min-h-full flex flex-col`}>
+      <body className={`${outfit.className} min-h-full flex flex-col`}>
         <AuthProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
         </AuthProvider>
+
+        {/* Organization Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
           }}
         />
+
+        {/* Website Structured Data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
+          }}
         />
 
-        {/* Google tag (gtag.js) */}
+        {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-H4CZCZLKR2"
           strategy="afterInteractive"
         />
+
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];

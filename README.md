@@ -18,6 +18,18 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Partner image uploads
+
+Property and room photos are uploaded to Cloudinary through an authenticated server route. Add the Cloudinary account credentials to `.env.local`:
+
+```env
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
+```
+
+Set the same server-side variables in the production environment. Do not prefix them with `NEXT_PUBLIC_` or expose the API secret to the browser. Uploads are limited to JPG, PNG, and WebP images up to 10 MB.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

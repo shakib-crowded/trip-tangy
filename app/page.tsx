@@ -1,50 +1,61 @@
-// app/page.tsx
+
 import type { Metadata } from "next";
-import { Hero } from "./components/Hero";
-import PopularDestinations from "./components/Home/PopularDestinations";
+import { Hero } from "./components/Common/Hero";
 import WhyChooseTT from "./components/Home/WhyChooseTT";
-import BookingOptions from "./components/Home/BookingOptions";
 import PlanningSteps from "./components/Home/PlanningSteps";
 import FrequentlyAskedQuestions from "./components/Home/FrequentlyAskedQuestions";
-import ContactCta from "./components/Home/ContactCTA";
+
+const siteUrl = "https://www.triptangy.com";
+
+const ogImage =
+  "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1797918620/trip_tangy_og_logo.png";
 
 export const metadata: Metadata = {
-  title: "Hotel Booking in India | Trip Tangy",
+  title: "Hotel Booking in India | Book Hotels Online - Trip Tangy",
+
   description:
-    "Discover hotels across India, compare nightly prices and room options, and book your next stay with Trip Tangy.",
+    "Book hotels online with Trip Tangy. Discover affordable hotels, budget stays, and premium accommodations across India. Compare hotel options and reserve your perfect stay with ease.",
+
   alternates: {
     canonical: "/",
   },
+
   openGraph: {
-    title: "Hotel Booking in India | Trip Tangy",
+    title: "Hotel Booking in India | Book Hotels Online - Trip Tangy",
+
     description:
-      "Discover hotels across India, compare nightly prices and room options, and book your next stay with Trip Tangy.",
-    url: "https://www.triptangy.com",
+      "Find and book hotels across India with Trip Tangy. Explore affordable stays, budget-friendly hotels, and premium accommodations with convenient online reservations.",
+
+    url: siteUrl,
     siteName: "Trip Tangy",
     type: "website",
     locale: "en_IN",
+
     images: [
       {
-        url: "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1790052130/og_image.png",
+        url: ogImage,
         width: 1200,
         height: 630,
-        alt: "Trip Tangy - Best Travel Website in India",
+        alt: "Trip Tangy - Online Hotel Booking Platform in India",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Hotel Booking in India | Trip Tangy",
+
+    title: "Book Hotels Online in India | Trip Tangy",
+
     description:
-      "Discover hotels across India, compare nightly prices and room options, and book your next stay with Trip Tangy.",
-    images: [
-      "https://res.cloudinary.com/qbhq0l88/image/upload/q_auto/f_auto/v1790052130/og_image.png",
-    ],
+      "Discover affordable hotels and premium stays across India. Compare hotel options and book your next stay online with Trip Tangy.",
+
+    images: [ogImage],
     creator: "@triptangy",
     site: "@triptangy",
   },
 };
 
+// Homepage Breadcrumb Structured Data
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -53,7 +64,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://www.triptangy.com",
+      item: siteUrl,
     },
   ],
 };
@@ -62,16 +73,16 @@ export default function Page() {
   return (
     <>
       <Hero />
-      <BookingOptions />
-      <PopularDestinations />
       <PlanningSteps />
       <WhyChooseTT />
       <FrequentlyAskedQuestions />
-      <ContactCta />
 
+      {/* Homepage Breadcrumb Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
       />
     </>
   );

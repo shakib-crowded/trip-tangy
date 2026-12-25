@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState, useCallback } from "react";
+import { CheckCircle2, Loader2, Hotel, Send } from "lucide-react";
 
 interface FormFields {
   name: string;
@@ -19,19 +21,24 @@ function validateField(field: keyof FormFields, value: string): string {
       if (!value.trim()) return "Full name is required.";
       if (value.trim().length < 2) return "Name must be at least 2 characters.";
       return "";
+
     case "email":
       if (!value.trim()) return "Email address is required.";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
         return "Please enter a valid email address.";
       return "";
+
     case "phone":
       if (!value.trim()) return "Phone number is required.";
       if (!/^\+?[\d\s\-().]{7,20}$/.test(value.trim()))
         return "Please enter a valid phone number.";
       return "";
+
     case "message":
-      if (value.trim().length > 2000) return "Message must be under 2000 characters.";
+      if (value.trim().length > 2000)
+        return "Message must be under 2000 characters.";
       return "";
+
     default:
       return "";
   }
@@ -46,7 +53,12 @@ function validateAll(fields: FormFields): FieldErrors {
   ) as FieldErrors;
 }
 
-const INITIAL: FormFields = { name: "", email: "", phone: "", message: "" };
+const INITIAL: FormFields = {
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+};
 
 export function ContactForm() {
   const [fields, setFields] = useState<FormFields>(INITIAL);
@@ -55,24 +67,37 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Validate in real-time only after a field has been touched
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const { name, value } = e.target as { name: keyof FormFields; value: string };
+      const { name, value } = e.target as {
+        name: keyof FormFields;
+        value: string;
+      };
+
       setFields((prev) => ({ ...prev, [name]: value }));
+
       if (touched[name]) {
-        setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+        setErrors((prev) => ({
+          ...prev,
+          [name]: validateField(name, value),
+        }));
       }
     },
     [touched]
   );
 
-  // Mark touched on blur and validate immediately
   const handleBlur = useCallback(
     (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const { name, value } = e.target as { name: keyof FormFields; value: string };
+      const { name, value } = e.target as {
+        name: keyof FormFields;
+        value: string;
+      };
+
       setTouched((prev) => ({ ...prev, [name]: true }));
-      setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+      setErrors((prev) => ({
+        ...prev,
+        [name]: validateField(name, value),
+      }));
     },
     []
   );
@@ -81,10 +106,16 @@ export function ContactForm() {
     e.preventDefault();
     if (status === "submitting") return;
 
-    // Touch all fields to surface any remaining errors
-    setTouched({ name: true, email: true, phone: true, message: true });
+    setTouched({
+      name: true,
+      email: true,
+      phone: true,
+      message: true,
+    });
+
     const allErrors = validateAll(fields);
     setErrors(allErrors);
+
     if (Object.values(allErrors).some(Boolean)) return;
 
     setStatus("submitting");
@@ -103,7 +134,12 @@ export function ContactForm() {
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error || "Something went wrong. Please try again.");
+
+      if (!res.ok) {
+        throw new Error(
+          data?.error || "Something went wrong. Please try again."
+        );
+      }
 
       setStatus("success");
       setFields(INITIAL);
@@ -112,158 +148,211 @@ export function ContactForm() {
     } catch (err) {
       setStatus("error");
       setErrorMessage(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
       );
     }
   }
 
   const inputClass = (field: keyof FormFields) =>
-    `w-full rounded-lg border px-3 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors ${
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#142D4E] placeholder:text-gray-400 outline-none transition-all duration-200 ${
       touched[field] && errors[field]
-        ? "border-red-400 focus:ring-red-100"
+        ? "border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-50"
         : touched[field] && !errors[field]
-        ? "border-green-400 focus:ring-green-100 focus:border-green-400"
-        : "border-gray-200 focus:ring-orange-100 focus:border-orange-400"
+          ? "border-green-400 focus:border-green-500 focus:ring-4 focus:ring-green-50"
+          : "border-gray-200 hover:border-gray-300 focus:border-[#F28C28] focus:ring-4 focus:ring-orange-50"
     }`;
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center text-center py-8">
-        <div className="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-4">
-          <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
+      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F7F8FA] px-6 py-14 text-center">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
+          <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h3 className="text-base font-bold text-gray-900">Message sent</h3>
-        <p className="text-sm text-gray-500 mt-1.5 max-w-xs">
-          Thanks for reaching out — we&apos;ll get back to you soon.
+
+        <h3 className="mt-5 text-xl font-semibold text-[#142D4E]">
+          Thank you for reaching out!
+        </h3>
+
+        <p className="mt-2 max-w-sm text-sm leading-6 text-gray-500">
+          Your enquiry has been received successfully. Our team will get back
+          to you shortly to assist with your hotel booking.
         </p>
+
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-5 text-sm font-semibold text-orange-600 hover:text-orange-700"
+          className="mt-6 text-sm font-semibold text-[#F28C28] transition hover:text-[#D97706]"
         >
-          Send another message
+          Send another enquiry
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      <div className="grid sm:grid-cols-2 gap-4">
-        {/* Full Name */}
-        <div>
-          <label htmlFor="name" className="block text-xs font-semibold text-gray-600 mb-1">
-            Full Name <span className="text-orange-500">*</span>
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={fields.name}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            placeholder="Your full name"
-            className={inputClass("name")}
-          />
-          {touched.name && errors.name && (
-            <p className="text-xs text-red-500 mt-1">{errors.name}</p>
-          )}
+    <div>
+      {/* Form Heading */}
+      <div className="mb-7">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#F28C28]">
+          <Hotel className="h-6 w-6" />
         </div>
 
-        {/* Phone — now required */}
-        <div>
-          <label htmlFor="phone" className="block text-xs font-semibold text-gray-600 mb-1">
-            Phone Number <span className="text-orange-500">*</span>
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            value={fields.phone}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            placeholder="+91 98765 43210"
-            className={inputClass("phone")}
-          />
-          {touched.phone && errors.phone && (
-            <p className="text-xs text-red-500 mt-1">{errors.phone}</p>
-          )}
-        </div>
+        <h2 className="text-2xl font-semibold tracking-tight text-[#142D4E] sm:text-3xl">
+          How can we help you?
+        </h2>
+
+        <p className="mt-2 text-sm leading-6 text-gray-500">
+          Have a question about a hotel, reservation, or your upcoming stay?
+          Send us a message and our team will be happy to assist.
+        </p>
       </div>
 
-      {/* Email */}
-      <div>
-        <label htmlFor="email" className="block text-xs font-semibold text-gray-600 mb-1">
-          Email <span className="text-orange-500">*</span>
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={fields.email}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          placeholder="you@example.com"
-          className={inputClass("email")}
-        />
-        {touched.email && errors.email && (
-          <p className="text-xs text-red-500 mt-1">{errors.email}</p>
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {/* Name and Phone */}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="name"
+              className="mb-2 block text-sm font-medium text-[#142D4E]"
+            >
+              Full Name <span className="text-[#F28C28]">*</span>
+            </label>
+
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              value={fields.name}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              placeholder="Enter your full name"
+              className={inputClass("name")}
+            />
+
+            {touched.name && errors.name && (
+              <p className="mt-1.5 text-xs text-red-500">{errors.name}</p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="phone"
+              className="mb-2 block text-sm font-medium text-[#142D4E]"
+            >
+              Phone Number <span className="text-[#F28C28]">*</span>
+            </label>
+
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={fields.phone}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              placeholder="+91 98765 43210"
+              className={inputClass("phone")}
+            />
+
+            {touched.phone && errors.phone && (
+              <p className="mt-1.5 text-xs text-red-500">{errors.phone}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Email */}
+        <div>
+          <label
+            htmlFor="email"
+            className="mb-2 block text-sm font-medium text-[#142D4E]"
+          >
+            Email Address <span className="text-[#F28C28]">*</span>
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={fields.email}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            placeholder="you@example.com"
+            className={inputClass("email")}
+          />
+
+          {touched.email && errors.email && (
+            <p className="mt-1.5 text-xs text-red-500">{errors.email}</p>
+          )}
+        </div>
+
+        {/* Message */}
+        <div>
+          <label
+            htmlFor="message"
+            className="mb-2 block text-sm font-medium text-[#142D4E]"
+          >
+            How can we assist you?{" "}
+            <span className="font-normal text-gray-400">(Optional)</span>
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows={4}
+            value={fields.message}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            placeholder="Tell us about your hotel enquiry, booking reference, travel dates, or any assistance you need..."
+            className={`${inputClass("message")} resize-none`}
+          />
+
+          <div className="mt-1.5 flex justify-between">
+            {touched.message && errors.message ? (
+              <p className="text-xs text-red-500">{errors.message}</p>
+            ) : (
+              <span />
+            )}
+
+            <p className="ml-auto text-xs text-gray-400">
+              {fields.message.length}/2000
+            </p>
+          </div>
+        </div>
+
+        {/* Error Message */}
+        {status === "error" && (
+          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+            {errorMessage}
+          </div>
         )}
-      </div>
 
-      {/* Message — now optional */}
-      <div>
-        <label htmlFor="message" className="block text-xs font-semibold text-gray-600 mb-1">
-          Message{" "}
-          <span className="text-gray-400 font-normal">(optional)</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={4}
-          value={fields.message}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          placeholder="Tell us where you'd like to go, when, and anything else that helps us plan..."
-          className={`resize-none ${inputClass("message")}`}
-        />
-        <div className="flex justify-between mt-1">
-          {touched.message && errors.message ? (
-            <p className="text-xs text-red-500">{errors.message}</p>
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F28C28] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-orange-200 transition-all duration-200 hover:bg-[#E17B18] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          {status === "submitting" ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending enquiry...
+            </>
           ) : (
-            <span />
+            <>
+              Send Enquiry
+              <Send className="h-4 w-4" />
+            </>
           )}
-          <p className="text-xs text-gray-400 ml-auto">
-            {fields.message.length}/2000
-          </p>
-        </div>
-      </div>
+        </button>
 
-      {status === "error" && (
-        <div className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg px-3 py-2.5">
-          {errorMessage}
-        </div>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold rounded-lg px-6 py-3 text-sm transition-colors"
-      >
-        {status === "submitting" ? (
-          <>
-            <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-            </svg>
-            Sending...
-          </>
-        ) : (
-          "Send Message"
-        )}
-      </button>
-    </form>
+        <p className="text-xs leading-5 text-gray-400">
+          Your contact details will only be used to respond to your enquiry.
+        </p>
+      </form>
+    </div>
   );
 }

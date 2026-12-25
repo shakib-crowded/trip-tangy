@@ -1,99 +1,155 @@
-// models/Hotel.ts - ensure maxAdults and maxChildren have defaults
-import { Schema, models, model, Types } from "mongoose";
 
-export interface IRoom {
-  roomType: string;
-  description?: string;
-  maxOccupancy: number;
-  maxAdults: number; 
-  maxChildren: number; 
-  basePrice: number;
-  totalRooms: number;
-  images: string[];
-  amenities: string[];
-}
+import { Schema, models, model } from "mongoose";
 
-export interface IHotel {
-  _id: string;
-  name: string;
-  slug: string;
-  description: string;
-  city: string;
-  state: string;
-  address: string;
-  location: {
-    type: "Point";
-    coordinates: [number, number]; // [lng, lat]
-  };
-  starRating: number;
-  amenities: string[];
-  images: string[];
-  policies: {
-    checkIn: string;
-    checkOut: string;
-    cancellation: string;
-  };
-  rooms: IRoom[];
-  isActive: boolean;
-  createdBy: Types.ObjectId;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-const RoomSchema = new Schema<IRoom>(
+const HotelSchema = new Schema(
   {
-    roomType: { type: String, required: true, trim: true },
-    description: { type: String, trim: true },
-    maxOccupancy: { type: Number, required: true, min: 1 },
-    maxAdults: { type: Number, required: true, min: 1, default: 1 }, 
-    maxChildren: { type: Number, default: 0, min: 0 },
-    basePrice: { type: Number, required: true, min: 0 },
-    totalRooms: { type: Number, required: true, min: 0 },
-    images: [{ type: String }],
-    amenities: [{ type: String }],
-  },
-  { _id: true },
-);
+    partnerId: {
+      type: Schema.Types.ObjectId,
+      ref: "Partner",
+      required: true,
+      index: true,
+    },
 
-const HotelSchema = new Schema<IHotel>(
-  {
-    name: { type: String, required: true, trim: true },
-    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    description: { type: String, required: true, trim: true },
-    city: { type: String, required: true, trim: true },
-    state: { type: String, trim: true },
-    address: { type: String, required: true, trim: true },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+
+    normalizedName: {
+      type: String,
+      trim: true,
+      index: true,
+    },
+
+    destinationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Destination",
+      default: null,
+      index: true,
+    },
+
+    description: {
+      type: String,
+      required: true,
+    },
+
+    propertyType: {
+      type: String,
+      enum: [
+        "hotel",
+        "resort",
+        "guest_house",
+        "hostel",
+        "homestay",
+        "villa",
+        "apartment",
+      ],
+      required: true,
+    },
+
+    starRating: {
+      type: Number,
+      min: 1,
+      max: 5,
+      default: null,
+    },
+
+    images: [
+      {
+        url: { type: String, required: true },
+        alt: { type: String, default: "" },
+        isPrimary: { type: Boolean, default: false },
+      },
+    ],
+
+    amenities: [{
+      type: String,
+      trim: true,
+    }],
+
+    address: {
+      addressLine1: { type: String, required: true },
+      addressLine2: { type: String, default: "" },
+      landmark: { type: String, default: "" },
+      city: { type: String, required: true },
+      state: { type: String, required: true },
+      country: { type: String, default: "India" },
+      pincode: { type: String, required: true },
+    },
+
     location: {
-      type: {
-        type: String,
-        enum: ["Point"],
-        default: "Point",
-      },
-      coordinates: {
-        type: [Number], // [lng, lat]
-        default: [0, 0],
-      },
+      latitude: Number,
+      longitude: Number,
     },
-    starRating: { type: Number, min: 1, max: 5, default: 3 },
-    amenities: [{ type: String }],
-    images: [{ type: String }],
+
+    checkInTime: {
+      type: String,
+      default: "14:00",
+    },
+
+    checkOutTime: {
+      type: String,
+      default: "11:00",
+    },
+
     policies: {
-      checkIn: { type: String, default: "2:00 PM" },
-      checkOut: { type: String, default: "11:00 AM" },
-      cancellation: { type: String, default: "Free cancellation up to 24 hours before check-in" },
+      cancellationPolicy: { type: String, default: "" },
+      childPolicy: { type: String, default: "" },
+      petPolicy: { type: String, default: "" },
+      smokingPolicy: { type: String, default: "" },
+      additionalInfo: { type: String, default: "" },
     },
-    rooms: [RoomSchema],
-    isActive: { type: Boolean, default: true },
-    createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
+
+    status: {
+      type: String,
+      enum: [
+        "draft",
+        "pending_review",
+        "published",
+        "rejected",
+        "inactive",
+      ],
+      default: "draft",
+      index: true,
+    },
+
+    rejectionReason: {
+      type: String,
+      default: "",
+    },
   },
-  { timestamps: true },
+  {
+    timestamps: true,
+  }
 );
 
-// City + active is the main storefront query — list hotels in a city.
-HotelSchema.index({ city: 1, isActive: 1 });
-// Free-text search across name/city/description for the search bar.
-HotelSchema.index({ name: "text", city: "text", description: "text" });
-// Geospatial — "hotels near me" / map radius queries.
-HotelSchema.index({ location: "2dsphere" });
+HotelSchema.index({ partnerId: 1, status: 1 });
+HotelSchema.index({ "address.city": 1, status: 1 });
+HotelSchema.index({ destinationId: 1, status: 1 });
+HotelSchema.index({ status: 1, normalizedName: 1 });
 
-export default models.Hotel || model<IHotel>("Hotel", HotelSchema);
+HotelSchema.pre("validate", function () {
+  if (this.name) {
+    this.normalizedName = String(this.name)
+      .trim()
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ");
+  }
+});
+
+const Hotel =
+  models.Hotel || model("Hotel", HotelSchema);
+
+export default Hotel;

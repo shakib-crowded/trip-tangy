@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:destinations": "node scripts/seed-destinations.mjs"
   },
   "dependencies": {
     "@types/jsonwebtoken": "^9.0.10",

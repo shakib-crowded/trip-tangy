@@ -1,33 +1,18 @@
-// app/booking/payment/page.tsx
-
-import { Metadata } from "next";
-import { Suspense } from "react";
-import PaymentPage from "./PaymentPage";
+import type { Metadata } from "next";
+import PaymentClient from "./PaymentClient";
 
 export const metadata: Metadata = {
-  title: "Payment | Trip Tangy",
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-    },
-  },
+  title: "Demo payment",
+  description: "Review your Trip Tangy booking and complete the development-only demo payment.",
+  robots: { index: false, follow: false },
 };
 
-export default function PaymentPageRoute() {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto flex min-h-[60vh] items-center justify-center">
-          <div className="text-sm text-primary/60">
-            Loading payment...
-          </div>
-        </div>
-      }
-    >
-      <PaymentPage />
-    </Suspense>
-  );
+export default async function PaymentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ bookingId?: string | string[] }>;
+}) {
+  const { bookingId } = await searchParams;
+  const id = Array.isArray(bookingId) ? bookingId[0] || "" : bookingId || "";
+  return <PaymentClient bookingId={id} />;
 }

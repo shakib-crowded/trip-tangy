@@ -9,8 +9,11 @@ export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   const isAdminRoute = ADMIN_ROUTES.some((route) => pathname.startsWith(route));
+  if (isAdminRoute) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+
   const isProtected =
-    isAdminRoute ||
     PROTECTED_ROUTES.some((route) => pathname.startsWith(route));
 
   if (!isProtected) return NextResponse.next();
@@ -22,12 +25,7 @@ export async function proxy(req: NextRequest) {
   }
 
   try {
-    const payload = await verifyAccessToken(accessToken);
-
-    if (isAdminRoute && !payload.isAdmin) {
-      return NextResponse.redirect(new URL("/", req.url));
-    }
-
+    await verifyAccessToken(accessToken);
     return NextResponse.next();
   } catch {
     return NextResponse.redirect(new URL("/", req.url));

@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     }
 
     await connectDB();
-    const normalizedEmail = email.toLowerCase();
+    const normalizedEmail = email.toLowerCase().trim();
 
     const record = await Otp.findOne({
       email: normalizedEmail,
@@ -57,8 +57,8 @@ export async function POST(req: NextRequest) {
     }
 
     const user = await User.findOneAndUpdate(
-      { email: normalizedEmail },
-      { isVerified: true },
+      { email: normalizedEmail, emailVerified: false, status: "pending" },
+      { emailVerified: true, status: "active" },
       { new: true },
     );
     if (!user) {
@@ -73,7 +73,6 @@ export async function POST(req: NextRequest) {
       userId: user._id.toString(),
       email: user.email,
       name: user.name,
-      isAdmin: user.isAdmin,
     };
     const accessToken = await signAccessToken(payload);
     const refreshToken = await signRefreshToken(payload);
@@ -81,10 +80,9 @@ export async function POST(req: NextRequest) {
     const res = NextResponse.json({
       message: "Account verified",
       user: {
-        id: user._id,
+        userId: user._id.toString(),
         name: user.name,
         email: user.email,
-        isAdmin: user.isAdmin,
       },
     });
     setAuthCookies(res, accessToken, refreshToken);

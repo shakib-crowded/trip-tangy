@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
 
     await connectDB();
 
-    const normalizedEmail = email.toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail });
+    const normalizedEmail = email.toLowerCase().trim();
+    const user = await User.findOne({ email: normalizedEmail }).select("+password");
     if (!user) {
       return NextResponse.json({ message: "Invalid email or password" }, { status: 401 });
     }
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Invalid email or password" }, { status: 401 });
     }
 
-    if (!user.isVerified) {
+    if (!user.emailVerified) {
       // Re-send an OTP so they can finish verifying right from the login screen
       const existing = await Otp.findOne({ email: normalizedEmail, purpose: "register" });
       const elapsed = existing ? (Date.now() - existing.lastSentAt.getTime()) / 1000 : Infinity;
@@ -58,11 +58,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (user.status !== "active") {
+      return NextResponse.json({ message: "This account is not active" }, { status: 403 });
+    }
+
     const payload = {
       userId: user._id.toString(),
       email: user.email,
       name: user.name,
-      isAdmin: user.isAdmin,
     };
     const accessToken = await signAccessToken(payload);
     const refreshToken = await signRefreshToken(payload);

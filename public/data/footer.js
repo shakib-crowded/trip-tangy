@@ -9,11 +9,6 @@ import { SiThreads } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
 import { siteConfig } from "@/lib/site";
 
-export const ourServices = [
-  { label: "Stays", href: "/hotels" },
-  { label: "Holidays", href: "/holidays" },
-];
-
 export const socialLinks = [
   {
     name: "Instagram",

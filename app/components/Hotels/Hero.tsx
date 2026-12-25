@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
 import { useState } from "react";
-import TravelModeSwitch from "../Common/TravelModeSwitch";
 
 export default function HotelsHero() {
   const router = useRouter();
@@ -40,10 +39,6 @@ export default function HotelsHero() {
 
       <div className="relative z-10 mx-auto flex min-h-155 max-w-7xl items-center px-5 py-20 sm:min-h-165 sm:px-8 lg:px-10 lg:py-24">
         <div className="w-full">
-          <div className="flex justify-center">
-            <TravelModeSwitch activeMode="hotels" />
-          </div>
-
           <div className="max-w-3xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-white/75 sm:text-sm">
               Stays worth travelling for

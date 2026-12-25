@@ -3,7 +3,7 @@ import { Schema, models, model } from "mongoose";
 export interface IOtp {
   email: string;
   codeHash: string;
-  purpose: "register" | "login" | "reset-password";
+  purpose: "register" | "partner-register" | "login" | "reset-password";
   attempts: number;
   expiresAt: Date;
   lastSentAt: Date;

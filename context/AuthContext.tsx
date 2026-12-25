@@ -12,8 +12,6 @@ interface User {
   userId: string;
   email: string;
   name: string;
-  isAdmin: boolean;
-  isVerified: boolean;
 }
 
 interface AuthContextType {

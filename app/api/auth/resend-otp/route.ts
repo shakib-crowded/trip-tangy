@@ -14,10 +14,10 @@ export async function POST(req: NextRequest) {
     if (!email) return NextResponse.json({ message: "Email is required" }, { status: 400 });
 
     await connectDB();
-    const normalizedEmail = email.toLowerCase();
+    const normalizedEmail = email.toLowerCase().trim();
 
     const user = await User.findOne({ email: normalizedEmail });
-    if (!user || user.isVerified) {
+    if (!user || user.emailVerified || user.status !== "pending") {
       return NextResponse.json({ message: "No pending verification found" }, { status: 400 });
     }
 

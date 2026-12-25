@@ -7,30 +7,31 @@ export default function WhyChooseTT() {
         <div className="w-full md:w-1/2">
           <Image
             src="/images/why_choose_tt.png"
-            alt="Travel destination"
+            alt="Discover and book your perfect hotel with Trip Tangy"
             className="rounded-2xl shadow-lg w-full h-auto object-cover"
-            width="1500"
-            height="1000"
+            width="1536"
+            height="1024"
           />
         </div>
 
         {/* Right Side - Heading and Paragraph */}
         <div className="w-full md:w-1/2">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            Why Choose <span className="text-secondary">Trip Tangy</span>
+            Why Choose <span className="text-primary">TripTangy.com</span>
           </h2>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-            Trip Tangy is one of India&apos;s fastest-growing travel agencies,
-            offering affordable flight tickets, luxury hotel bookings,
-            customized holiday packages — both domestic and international —
-            along with expert Visa Assistance and comprehensive Travel
-            Insurance. Unlike typical travel agencies that treat every client as
-            just another booking, we believe in building lasting relationships.
-            Whether you&apos;re flying from Delhi to Mumbai or planning a dream
-            vacation abroad, you&apos;ll always be our first priority. Because
-            travel isn&apos;t just about getting from one place to another —
-            it&apos;s about creating experiences that stay with you forever. At
-            Trip Tangy, we make sure every journey is one worth remembering.
+            TripTangy.com is a hotel booking platform committed to making hotel
+            reservations simple, convenient, and affordable. We bring together a
+            wide range of hotels, from budget-friendly stays to premium
+            accommodations, helping travellers find the perfect place to stay
+            for every occasion. Our goal is to make hotel booking seamless with
+            transparent pricing, reliable reservations, and a hassle-free
+            booking experience. Whether you&apos;re planning a business trip, a
+            family vacation, or a weekend getaway, Trip Tangy makes finding and
+            booking the right hotel easier than ever. We believe every great
+            journey begins with the perfect stay, and we&apos;re here to make
+            sure you find yours. At Trip Tangy, your comfort, convenience, and
+            satisfaction always come first.
           </p>
         </div>
       </div>

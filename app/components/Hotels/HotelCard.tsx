@@ -18,16 +18,22 @@ export interface HotelCardData {
   isActive: boolean;
 }
 
-export default function HotelCard({ hotel }: { hotel: HotelCardData }) {
+export default function HotelCard({
+  hotel,
+  searchParams = "",
+}: {
+  hotel: HotelCardData;
+  searchParams?: string;
+}) {
   const price = lowestRoomPrice(hotel.rooms);
 
   return (
     <Link
-      href={`/hotels/${hotel.slug}`}
-      className="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl"
+      href={`/hotels/${hotel.slug}${searchParams ? `?${searchParams}` : ""}`}
+      className="group block overflow-hidden rounded-2xl border border-[#e7e4dc] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#c9c4b8] hover:shadow-[0_22px_55px_-35px_rgba(27,39,34,0.35)]"
     >
       {/* Hotel Image */}
-      <div className="relative aspect-4/3 overflow-hidden bg-gray-100">
+      <div className="relative aspect-[1.42/1] overflow-hidden bg-[#f0eee8]">
         {hotel.images[0] ? (
           <Image
             src={hotel.images[0]}
@@ -44,10 +50,10 @@ export default function HotelCard({ hotel }: { hotel: HotelCardData }) {
         )}
 
         {/* Image Overlay */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/45 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/40 to-transparent" />
 
         {/* Star Rating */}
-        <div className="absolute left-3 top-3 flex items-center gap-1 rounded-md bg-white px-2.5 py-1.5 shadow-sm">
+        <div className="absolute left-4 top-4 flex items-center gap-1 rounded-full bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur">
           <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
 
           <span className="text-xs font-bold text-gray-800">
@@ -57,16 +63,18 @@ export default function HotelCard({ hotel }: { hotel: HotelCardData }) {
 
         {/* Hotel Category */}
         <div className="absolute bottom-3 left-3">
-          <span className="rounded-md bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-            {hotel.starRating}-Star Hotel
-          </span>
+          {hotel.starRating > 0 && (
+            <span className="rounded-md bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+              {hotel.starRating}-Star Hotel
+            </span>
+          )}
         </div>
       </div>
 
       {/* Hotel Information */}
-      <div className="flex flex-col p-5">
+      <div className="flex flex-col p-5 sm:p-6">
         {/* Hotel Name */}
-        <h3 className="line-clamp-1 text-lg font-semibold text-gray-900 transition-colors group-hover:text-secondary">
+        <h3 className="line-clamp-1 text-lg font-semibold tracking-tight text-[#1d2924] transition-colors group-hover:text-primary">
           {hotel.name}
         </h3>
 
