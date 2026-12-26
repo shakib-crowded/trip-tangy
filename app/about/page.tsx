@@ -67,9 +67,6 @@ export default function page() {
           __html: JSON.stringify(aboutSchema),
         }}
       />
-
     </>
-
-    
   );
 }

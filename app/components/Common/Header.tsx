@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import Field from "@/app/components/Common/FormField";
+import { getRecaptchaToken } from "@/lib/recaptcha-client";
 
 const menuItem =
   "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-secondary/80 transition-colors duration-200 hover:bg-secondary/5 hover:text-primary";
@@ -160,13 +161,23 @@ function AuthModal({
     }
   };
 
-  const handleLogin = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!validateLogin()) return;
+  
+const handleLogin = async (e: FormEvent) => {
+  e.preventDefault();
+  if (!validateLogin()) return;
 
-    setIsLoggingIn(true);
-    const result = await login(loginData.email, loginData.password);
-    setIsLoggingIn(false);
+  setIsLoggingIn(true);
+
+  try {
+    // Generate Google reCAPTCHA token
+    const recaptchaToken = await getRecaptchaToken("user_login");
+
+    // Pass token to existing login function
+    const result = await login(
+      loginData.email,
+      loginData.password,
+      recaptchaToken
+    );
 
     if (result.success) {
       if (loginData.rememberMe) {
@@ -176,6 +187,7 @@ function AuthModal({
         localStorage.removeItem("rememberedEmail");
         localStorage.removeItem("rememberMe");
       }
+
       onClose();
     } else if (result.requiresOtp && result.email) {
       setPendingEmail(result.email);
@@ -189,7 +201,19 @@ function AuthModal({
         password: result.message || "Login failed",
       }));
     }
-  };
+  } catch (error) {
+    setLoginErrors((prev) => ({
+      ...prev,
+      password:
+        error instanceof Error
+          ? error.message
+          : "Security verification failed. Please try again.",
+    }));
+  } finally {
+    setIsLoggingIn(false);
+  }
+};
+
 
   /* ------------------------------ Register ------------------------------ */
 
@@ -262,18 +286,25 @@ function AuthModal({
     }
   };
 
-  const handleRegister = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!validateRegister()) return;
+  
+const handleRegister = async (e: FormEvent) => {
+  e.preventDefault();
+  if (!validateRegister()) return;
 
-    setIsRegistering(true);
+  setIsRegistering(true);
+
+  try {
+    // Generate Google reCAPTCHA token
+    const recaptchaToken = await getRecaptchaToken("user_register");
+
+    // Pass token to existing register function
     const result = await register({
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       password: formData.password,
+      recaptchaToken,
     });
-    setIsRegistering(false);
 
     if (result.success && result.requiresOtp) {
       setPendingEmail(result.email || formData.email);
@@ -287,7 +318,19 @@ function AuthModal({
         email: result.message || "Registration failed",
       }));
     }
-  };
+  } catch (error) {
+    setRegErrors((prev) => ({
+      ...prev,
+      email:
+        error instanceof Error
+          ? error.message
+          : "Security verification failed. Please try again.",
+    }));
+  } finally {
+    setIsRegistering(false);
+  }
+};
+
 
   /* -------------------------------- OTP --------------------------------- */
 

@@ -1,4 +1,5 @@
 // app/api/send-contact-message/route.ts
+import { verifyRecaptcha } from "@/lib/recaptcha-server";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -18,8 +19,9 @@ const createTransporter = () => {
 interface ContactRequestBody {
   name: string;
   email: string;
-  phone: string;      
-  message?: string;    
+  phone: string;
+  message?: string;
+  recaptchaToken: string;
 }
 
 function escapeHtml(str: string): string {
@@ -54,10 +56,14 @@ function buildEmailHtml(body: ContactRequestBody): string {
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
-          ${message?.trim() ? `
+          ${
+            message?.trim()
+              ? `
           <h3 style="margin-top:24px;color:#1f2937;">Message</h3>
           <p style="background:#f9fafb;padding:12px;border-radius:8px;white-space:pre-wrap;">${escapeHtml(message)}</p>
-          ` : ""}
+          `
+              : ""
+          }
           <hr style="margin:24px 0;border:none;border-top:1px solid #e5e7eb;" />
           <p style="color:#6b7280;font-size:14px;">Reply directly to this email to respond to ${escapeHtml(name)}.</p>
         </td></tr>
@@ -85,27 +91,51 @@ function buildEmailText(body: ContactRequestBody): string {
 export async function POST(req: NextRequest) {
   try {
     const body: ContactRequestBody = await req.json();
-    const { name, email, phone, message } = body;
+    const { name, email, phone, message, recaptchaToken } = body;
+
+    const isHuman = await verifyRecaptcha(recaptchaToken, {
+      expectedAction: "contact_form",
+      minimumScore: 0.5,
+    });
+
+    if (!isHuman) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Security verification failed. Please try again.",
+        },
+        { status: 403 },
+      );
+    }
 
     if (!name?.trim() || !email?.trim() || !phone?.trim()) {
       return NextResponse.json(
-        { error: "Name, email, and phone are required." },
-        { status: 400 }
+        { 
+          success: false,  
+          message: "Name, email, and phone are required."
+        },
+        { status: 400 },
       );
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid email address." },
+        { status: 400 },
+      );
     }
 
     if (!/^\+?[\d\s\-().]{7,20}$/.test(phone.trim())) {
-      return NextResponse.json({ error: "Invalid phone number." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid phone number." },
+        { status: 400 },
+      );
     }
 
     if (message && message.trim().length > 2000) {
       return NextResponse.json(
         { error: "Message must be under 2000 characters." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -131,19 +161,21 @@ export async function POST(req: NextRequest) {
 
     if (error.code === "EAUTH")
       return NextResponse.json(
-        { error: "Email authentication failed. Please check your credentials." },
-        { status: 500 }
+        {
+          error: "Email authentication failed. Please check your credentials.",
+        },
+        { status: 500 },
       );
 
     if (error.code === "ECONNECTION")
       return NextResponse.json(
         { error: "Could not connect to email server." },
-        { status: 500 }
+        { status: 500 },
       );
 
     return NextResponse.json(
       { error: error.message || "Failed to send message. Please try again." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

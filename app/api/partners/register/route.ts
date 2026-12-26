@@ -6,6 +6,7 @@ import { sendOtpEmail } from "@/lib/mailer";
 import Partner from "@/models/Partner";
 import PartnerAccount from "@/models/PartnerAccount";
 import Otp from "@/models/Otp";
+import { verifyRecaptcha } from "@/lib/recaptcha-server";
 
 const OTP_TTL_MINUTES = 10;
 
@@ -31,6 +32,21 @@ export async function POST(request: NextRequest) {
   const body: unknown = await request.json().catch(() => null);
   if (!isRecord(body)) {
     return NextResponse.json({ message: "Invalid request body" }, { status: 400 });
+  }
+
+  const recaptchaToken =
+    typeof body.recaptchaToken === "string" ? body.recaptchaToken : "";
+
+  const isHuman = await verifyRecaptcha(recaptchaToken, {
+    expectedAction: "partner_register", 
+    minimumScore: 0.5
+  }); 
+
+  if(!isHuman){
+    return NextResponse.json({
+      success: false, 
+      message: "Security verification failed. Please try again."
+    }, { status: 403 })
   }
 
   const fields = [
@@ -178,7 +194,6 @@ export async function POST(request: NextRequest) {
     }
 
     const otp = generateOtp();
-    console.log("Your OTP ----", otp); 
     const codeHash = await hashOtp(otp);
     await Otp.findOneAndUpdate(
       { email, purpose: "partner-register" },

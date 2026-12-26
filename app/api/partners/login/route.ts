@@ -4,9 +4,34 @@ import { connectDB } from "@/lib/mongodb";
 import { clearAuthCookies, setPartnerAuthCookie } from "@/lib/cookies";
 import { signPartnerToken } from "@/lib/jwt";
 import PartnerAccount from "@/models/PartnerAccount";
+import { verifyRecaptcha } from "@/lib/recaptcha-server";
 
 export async function POST(request: NextRequest) {
   const body: unknown = await request.json().catch(() => null);
+
+  const recaptchaToken =
+    typeof body === "object" &&
+    body !== null &&
+    "recaptchaToken" in body &&
+    typeof body.recaptchaToken === "string"
+      ? body.recaptchaToken
+      : "";
+
+  const isHuman = await verifyRecaptcha(recaptchaToken, {
+    expectedAction: "partner_login",
+    minimumScore: 0.5,
+  });
+
+  if (!isHuman) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Security verification failed. Please try again.",
+      },
+      { status: 403 },
+    );
+  }
+
   if (
     typeof body !== "object" ||
     body === null ||

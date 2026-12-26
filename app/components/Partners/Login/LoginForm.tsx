@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { ArrowLeft, ArrowRight, Building2 } from "lucide-react";
 import PartnerEmailVerification from "@/app/components/Partners/Common/PartnerEmailVerification";
+import { getRecaptchaToken } from "@/lib/recaptcha-client";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -53,12 +54,16 @@ export default function Login() {
     setIsSubmitting(true);
 
     try {
+
+      const recaptchaToken = await getRecaptchaToken("partner_login"); 
+
       const response = await fetch("/api/partners/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.trim().toLowerCase(),
           password,
+          recaptchaToken
         }),
       });
       const data: {

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import Script from "next/script";
@@ -19,8 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default:
-      "Trip Tangy | Book Hotels Online at Best Prices in India",
+    default: "Trip Tangy | Book Hotels Online at Best Prices in India",
     template: "%s | Trip Tangy",
   },
 
@@ -139,6 +137,12 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </AuthProvider>
+
+        {/* Google reCaptcha */}
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`}
+          strategy="afterInteractive"
+        />
 
         {/* Organization Structured Data */}
         <script

@@ -7,13 +7,28 @@ import { generateOtp, hashOtp } from "@/lib/otp";
 import { sendOtpEmail } from "@/lib/mailer";
 import { signAccessToken, signRefreshToken } from "@/lib/jwt";
 import { setAuthCookies } from "@/lib/cookies";
+import { verifyRecaptcha } from "@/lib/recaptcha-server";
 
 const OTP_TTL_MINUTES = 10;
 const RESEND_COOLDOWN_SECONDS = 60;
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password } = await req.json();
+    const { email, password, recaptchaToken } = await req.json();
+
+    const isHuman = await verifyRecaptcha(recaptchaToken, {
+      expectedAction: "user_login", 
+      minimumScore: 0.5
+    }); 
+
+    if(!isHuman){
+      return NextResponse.json({
+        success: false, 
+        message: "Security verification failed. Please try again."
+      }, 
+      { status: 403 })
+    }
+
 
     if (!email || !password) {
       return NextResponse.json({ message: "Email and password are required" }, { status: 400 });

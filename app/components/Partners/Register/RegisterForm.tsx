@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { ArrowLeft, ArrowRight, Building2 } from "lucide-react";
 import PartnerEmailVerification from "@/app/components/Partners/Common/PartnerEmailVerification";
+import { getRecaptchaToken } from "@/lib/recaptcha-client";
 
 const accountFields = [
   { name: "fullName", label: "Full name", type: "text", autoComplete: "name" },
@@ -176,6 +177,9 @@ export default function Register() {
 
     setIsSubmitting(true);
     try {
+
+      const recaptchaToken = await getRecaptchaToken("partner_register"); 
+
       const response = await fetch("/api/partners/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -194,6 +198,7 @@ export default function Register() {
           pincode: formData.pincode.trim(),
           country: formData.country.trim(),
           gstin: formData.gstin.trim().toUpperCase(),
+          recaptchaToken
         }),
       });
       const data: {

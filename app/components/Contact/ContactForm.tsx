@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState, useCallback } from "react";
 import { CheckCircle2, Loader2, Hotel, Send } from "lucide-react";
+import { getRecaptchaToken } from "@/lib/recaptcha-client";
 
 interface FormFields {
   name: string;
@@ -49,7 +49,7 @@ function validateAll(fields: FormFields): FieldErrors {
     (Object.keys(fields) as (keyof FormFields)[]).map((key) => [
       key,
       validateField(key, fields[key]),
-    ])
+    ]),
   ) as FieldErrors;
 }
 
@@ -83,7 +83,7 @@ export function ContactForm() {
         }));
       }
     },
-    [touched]
+    [touched],
   );
 
   const handleBlur = useCallback(
@@ -99,61 +99,67 @@ export function ContactForm() {
         [name]: validateField(name, value),
       }));
     },
-    []
+    [],
   );
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (status === "submitting") return;
+  
+async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault();
+  if (status === "submitting") return;
 
-    setTouched({
-      name: true,
-      email: true,
-      phone: true,
-      message: true,
+  setTouched({
+    name: true,
+    email: true,
+    phone: true,
+    message: true,
+  });
+
+  const allErrors = validateAll(fields);
+  setErrors(allErrors);
+
+  if (Object.values(allErrors).some(Boolean)) return;
+
+  setStatus("submitting");
+  setErrorMessage("");
+
+  try {
+    // Generate Google reCAPTCHA v3 token
+    const recaptchaToken = await getRecaptchaToken("contact_form");
+
+    // Submit contact form with reCAPTCHA token
+    const res = await fetch("/api/send-contact-message", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: fields.name.trim(),
+        email: fields.email.trim(),
+        phone: fields.phone.trim(),
+        message: fields.message.trim() || undefined,
+        recaptchaToken,
+      }),
     });
 
-    const allErrors = validateAll(fields);
-    setErrors(allErrors);
+    const data = await res.json().catch(() => ({}));
 
-    if (Object.values(allErrors).some(Boolean)) return;
-
-    setStatus("submitting");
-    setErrorMessage("");
-
-    try {
-      const res = await fetch("/api/send-contact-message", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fields.name.trim(),
-          email: fields.email.trim(),
-          phone: fields.phone.trim(),
-          message: fields.message.trim() || undefined,
-        }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        throw new Error(
-          data?.error || "Something went wrong. Please try again."
-        );
-      }
-
-      setStatus("success");
-      setFields(INITIAL);
-      setTouched({});
-      setErrors({});
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again."
+    if (!res.ok) {
+      throw new Error(
+        data?.error || "Something went wrong. Please try again."
       );
     }
+
+    setStatus("success");
+    setFields(INITIAL);
+    setTouched({});
+    setErrors({});
+  } catch (err) {
+    setStatus("error");
+    setErrorMessage(
+      err instanceof Error
+        ? err.message
+        : "Something went wrong. Please try again."
+    );
   }
+}
 
   const inputClass = (field: keyof FormFields) =>
     `w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#142D4E] placeholder:text-gray-400 outline-none transition-all duration-200 ${
@@ -176,8 +182,8 @@ export function ContactForm() {
         </h3>
 
         <p className="mt-2 max-w-sm text-sm leading-6 text-gray-500">
-          Your enquiry has been received successfully. Our team will get back
-          to you shortly to assist with your hotel booking.
+          Your enquiry has been received successfully. Our team will get back to
+          you shortly to assist with your hotel booking.
         </p>
 
         <button

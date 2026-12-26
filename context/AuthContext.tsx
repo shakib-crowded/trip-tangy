@@ -20,6 +20,7 @@ interface AuthContextType {
   login: (
     email: string,
     password: string,
+    recaptchaToken: string,
   ) => Promise<{
     success: boolean;
     message?: string;
@@ -31,6 +32,7 @@ interface AuthContextType {
     email: string;
     phone: string;
     password: string;
+    recaptchaToken: string,
   }) => Promise<{
     success: boolean;
     requiresOtp?: boolean;
@@ -72,11 +74,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refreshUser();
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, recaptchaToken: string) => {
     const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, recaptchaToken}),
     });
     const data = await res.json();
     if (res.ok) {
@@ -95,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email: string;
     phone: string;
     password: string;
+    recaptchaToken: string;
   }) => {
     const res = await fetch("/api/auth/register", {
       method: "POST",
